@@ -1,0 +1,31 @@
+30 customer runs to do (grounded, v3); results -> results/runs_gemini_lite_v3.jsonl
+[1/30] P01 r0 gemini-lite feasible                            6.2s  
+[2/30] P02 r0 gemini-lite feasible                            6.5s  
+[3/30] P03 r0 gemini-lite INFEASIBLE                          3.4s  over_budget
+[4/30] P04 r0 gemini-lite feasible                            8.4s  
+[5/30] P05 r0 gemini-lite feasible                            6.2s  
+[6/30] P06 r0 gemini-lite INFEASIBLE                          1.2s  over_budget
+[7/30] P07 r0 gemini-lite feasible                            4.7s  
+[8/30] P08 r0 gemini-lite feasible                            4.1s  
+[9/30] P09 r0 gemini-lite feasible                            6.1s  
+[10/30] P10 r0 gemini-lite feasible                            6.3s  
+[11/30] P11 r0 gemini-lite INFEASIBLE                          2.1s  over_budget,over_time
+[12/30] P12 r0 gemini-lite feasible                            1.3s  
+[13/30] P13 r0 gemini-lite feasible                            4.7s  
+[14/30] P14 r0 gemini-lite INFEASIBLE                          6.5s  over_budget
+[15/30] P15 r0 gemini-lite feasible                            1.5s  
+[16/30] P16 r0 gemini-lite feasible                            8.7s  
+[17/30] P17 r0 gemini-lite feasible                            3.1s  
+[18/30] P18 r0 gemini-lite feasible                            1.3s  
+[19/30] P19 r0 gemini-lite INFEASIBLE                          6.2s  over_time
+[20/30] P20 r0 gemini-lite INFEASIBLE                          2.1s  slot_overflow
+[21/30] P21 r0 gemini-lite feasible                            7.3s  
+[22/30] P22 r0 gemini-lite feasible                           10.0s  
+[23/30] P23 r0 gemini-lite feasible                            9.5s  
+[24/30] P24 r0 gemini-lite feasible                            1.8s  
+[25/30] P25 r0 gemini-lite feasible                            7.7s  
+[26/30] P26 r0 gemini-lite INFEASIBLE                          1.6s  slot_overflow
+[27/30] P27 r0 gemini-lite INFEASIBLE                          1.5s  over_budget,over_time,slot_overflow
+[28/30] P28 r0 gemini-lite feasible                            1.6s  
+[29/30] P29 r0 gemini-lite feasible                            1.6s  
+[30/30] P30 r0 gemini-lite INFEASIBLE UNSUPPORTED              1.5s  custom_item,over_budget,over_time,slot_not_allowed

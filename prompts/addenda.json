@@ -1,0 +1,15 @@
+{
+  "_about": "Extra prompt lines used by prompt v3. Chosen from the customer's STATED trip type and needs, never from age or gender.",
+  "type": {
+    "budget": "Budget is the customer's main limit: prefer free and low-cost activities and fewer cab rides.",
+    "family": "Family trip: follow the stated needs and keep to the stated pace.",
+    "solo": "Solo trip: one person, one cab per ride.",
+    "weekend": "Short trip: keep each day within one or two nearby zones.",
+    "adventure": "Adventure trip: include adventure-tagged activities this group is allowed to do."
+  },
+  "needs": {
+    "kids": "Children in the group: every listed activity is already child-suitable; avoid long days.",
+    "wheelchair": "Wheelchair user: every listed activity is step-free; keep transfers few.",
+    "elderly": "Limited walking: every listed activity is step-free; keep transfers few and leave rest time."
+  }
+}

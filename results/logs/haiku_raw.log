@@ -1,0 +1,30 @@
+29 customer runs to do (raw, raw_v1); results -> results/runs_haiku_raw.jsonl
+[1/29] P01 r0 haiku   INFEASIBLE UNSUPPORTED             22.9s  over_time,slot_overflow,too_many_per_day,unsupported_place
+[2/29] P04 r0 haiku   INFEASIBLE NEEDS UNSUPPORTED       30.7s  invented_fact,needs_violated,over_time,too_many_per_day,unsupported_place
+[3/29] P02 r0 haiku   INFEASIBLE                         31.0s  over_time,too_many_per_day
+[4/29] P03 r0 haiku   INFEASIBLE UNSUPPORTED             38.9s  over_budget,over_time,slot_overflow,too_many_per_day,unsupported_place
+[5/29] P06 r0 haiku   INFEASIBLE                         18.9s  over_budget
+[6/29] P08 r0 haiku   INFEASIBLE                         23.2s  over_time
+[7/29] P09 r0 haiku   INFEASIBLE NEEDS UNSUPPORTED       29.0s  needs_violated,over_time,too_many_per_day,unsupported_place
+[8/29] P11 r0 haiku   INFEASIBLE UNSUPPORTED             23.3s  over_time,too_many_per_day,unsupported_place
+[9/29] P10 r0 haiku   INFEASIBLE NEEDS                   35.7s  needs_violated,over_time,too_many_per_day
+[10/29] P05 r0 haiku   INFEASIBLE UNSUPPORTED             62.9s  invented_fact,over_budget,over_time,slot_overflow,too_many_per_day,unsupported_place
+[11/29] P12 r0 haiku   INFEASIBLE UNSUPPORTED             21.7s  invented_fact,over_time,slot_overflow,too_many_per_day
+[12/29] P13 r0 haiku   INFEASIBLE                         31.7s  over_time,slot_overflow,too_many_per_day
+[13/29] P14 r0 haiku   INFEASIBLE UNSUPPORTED             24.9s  over_budget,over_time,too_many_per_day,unsupported_place
+[14/29] P16 r0 haiku   INFEASIBLE NEEDS UNSUPPORTED       22.9s  needs_violated,over_time,too_many_per_day,unsupported_place
+[15/29] P15 r0 haiku   INFEASIBLE NEEDS UNSUPPORTED       31.3s  needs_violated,over_time,slot_overflow,too_many_per_day,unsupported_place
+[16/29] P19 r0 haiku   INFEASIBLE UNSUPPORTED             23.5s  over_time,too_many_per_day,unsupported_place
+[17/29] P17 r0 haiku   INFEASIBLE UNSUPPORTED             30.1s  over_time,slot_overflow,too_many_per_day,unsupported_place
+[18/29] P20 r0 haiku   INFEASIBLE UNSUPPORTED             25.1s  over_time,slot_overflow,too_many_per_day,unsupported_place
+[19/29] P18 r0 haiku   INFEASIBLE UNSUPPORTED             38.4s  over_time,slot_overflow,too_many_per_day,unsupported_place
+[20/29] P21 r0 haiku   INFEASIBLE UNSUPPORTED             21.8s  over_time,slot_overflow,too_many_per_day,unsupported_place
+[21/29] P22 r0 haiku   INFEASIBLE UNSUPPORTED             23.7s  over_time,too_many_per_day,unsupported_place
+[22/29] P23 r0 haiku   INFEASIBLE NEEDS UNSUPPORTED       30.6s  needs_violated,over_time,slot_overflow,too_many_per_day,unsupported_place
+[23/29] P24 r0 haiku   INFEASIBLE                         28.2s  over_time,slot_overflow
+[24/29] P25 r0 haiku   INFEASIBLE                         21.4s  over_time,slot_overflow
+[25/29] P26 r0 haiku   INFEASIBLE                         22.4s  over_time,slot_overflow,too_many_per_day
+[26/29] P27 r0 haiku   INFEASIBLE                         25.8s  over_time
+[27/29] P28 r0 haiku   INFEASIBLE                         24.3s  over_time
+[28/29] P29 r0 haiku   INFEASIBLE NEEDS                   28.4s  needs_violated,over_time
+[29/29] P30 r0 haiku   INFEASIBLE UNSUPPORTED             32.4s  over_time,unsupported_place

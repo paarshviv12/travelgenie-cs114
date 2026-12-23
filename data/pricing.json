@@ -1,0 +1,5 @@
+{
+  "_about": "Per-million-token list prices in USD, used only to estimate what each run WOULD cost on a paid plan. Fill these from the official pricing pages and record the date you checked. Haiku cost is also reported per call by Claude Code (extra.cost_usd_list_price), which analyze.py prefers when present.",
+  "haiku": {"input_per_mtok": null, "output_per_mtok": null, "source": "", "checked": ""},
+  "gemini": {"input_per_mtok": null, "output_per_mtok": null, "source": "", "checked": ""}
+}

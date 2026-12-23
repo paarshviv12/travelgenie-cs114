@@ -1,0 +1,29 @@
+28 customer runs to do (grounded, v3); results -> results/runs_haiku_v3.jsonl
+[1/28] P04 r0 haiku   feasible                           19.2s  
+[2/28] P01 r0 haiku   feasible                           21.2s  
+[3/28] P02 r0 haiku   feasible                           22.5s  
+[4/28] P05 r0 haiku   feasible                           11.0s  
+[5/28] P08 r0 haiku   feasible                           15.8s  
+[6/28] P09 r0 haiku   feasible                           14.5s  
+[7/28] P03 r0 haiku   feasible                           41.4s  
+[8/28] P10 r0 haiku   feasible                           14.5s  
+[9/28] P12 r0 haiku   feasible                           16.7s  
+[10/28] P13 r0 haiku   feasible                           12.7s  
+[11/28] P11 r0 haiku   feasible                           25.6s  
+[12/28] P14 r0 haiku   feasible                           19.7s  
+[13/28] P16 r0 haiku   feasible                           11.6s  
+[14/28] P15 r0 haiku   feasible                           16.8s  
+[15/28] P17 r0 haiku   feasible                           13.8s  
+[16/28] P19 r0 haiku   feasible                           17.0s  
+[17/28] P20 r0 haiku   feasible UNSUPPORTED               21.1s  custom_item
+[18/28] P18 r0 haiku   feasible                           30.0s  
+[19/28] P21 r0 haiku   feasible                           20.0s  
+[20/28] P22 r0 haiku   INFEASIBLE UNSUPPORTED             18.6s  custom_item,over_budget,over_time,too_many_per_day
+[21/28] P24 r0 haiku   feasible                           16.1s  
+[22/28] P23 r0 haiku   feasible                           18.9s  
+[23/28] P26 r0 haiku   feasible                           18.3s  
+[24/28] P28 r0 haiku   feasible                           24.1s  
+[25/28] P27 r0 haiku   feasible                           27.3s  
+[26/28] P25 r0 haiku   feasible                           41.5s  
+[27/28] P29 r0 haiku   feasible                           25.5s  
+[28/28] P30 r0 haiku   feasible                           28.1s  

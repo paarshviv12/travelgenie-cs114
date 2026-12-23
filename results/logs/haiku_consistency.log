@@ -1,0 +1,11 @@
+10 customer runs to do (grounded, v3); results -> results/runs_haiku_consistency.jsonl
+[1/10] P01 r1 haiku   feasible                           16.9s  
+[2/10] P07 r1 haiku   feasible                           18.4s  
+[3/10] P01 r2 haiku   feasible                           30.0s  
+[4/10] P13 r1 haiku   feasible                           14.5s  
+[5/10] P07 r2 haiku   feasible                           18.7s  
+[6/10] P13 r2 haiku   feasible                           12.0s  
+[7/10] P19 r1 haiku   feasible                           12.3s  
+[8/10] P19 r2 haiku   feasible                           14.9s  
+[9/10] P25 r1 haiku   feasible                           35.0s  
+[10/10] P25 r2 haiku   feasible                           37.8s  

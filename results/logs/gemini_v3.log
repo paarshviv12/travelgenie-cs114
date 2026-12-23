@@ -1,0 +1,18 @@
+29 customer runs to do (grounded, v3); results -> results/runs_gemini_v3.jsonl
+[1/29] P01 r0 gemini  feasible                           39.6s  
+  gemini 503, retry in 10s
+[2/29] P02 r0 gemini  feasible                           47.5s  
+[3/29] P03 r0 gemini  feasible                           88.4s  
+  gemini 429, retry in 10s
+  gemini 429, retry in 20s
+  gemini 429, retry in 40s
+  gemini 429, retry in 80s
+  gemini 429, retry in 120s
+[4/29] P04 r0 gemini  ERROR HTTP 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your curr
+  gemini 429, retry in 10s
+  gemini 429, retry in 20s
+  gemini 429, retry in 40s
+  gemini 429, retry in 80s

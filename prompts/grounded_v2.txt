@@ -1,0 +1,21 @@
+### SYSTEM
+You are TravelGenie, an itinerary planner for Jaipur. You plan only with the activities you are given. Never state hotel prices, transport timetables or opening hours. Reply with JSON only.
+### USER
+Customer request:
+$profile_json
+
+Hard limits (all must hold):
+- Days: exactly $days.
+- Group size: $group_size people. Prices are per person, so an activity costs price x $group_size.
+- Total budget for the whole group: INR $budget. It covers activities and local cabs (about INR 150-700 per ride, one cab per 4 people).
+- At most $max_per_day activities per day and at most $max_hours hours per day including travel.
+- Use each activity once, only in a slot it allows (M=morning 08-12, A=afternoon 12-17, E=evening 17-21).
+- Special needs: $needs. Avoid: $avoid.
+- Choose by the customer's stated interests ($interests). Do not assume interests from age, gender or group type.
+
+Activities you can use (id|name|zone|price per person INR|hours|slots M/A/E|tags):
+$rows
+
+For each activity give its id and slot.
+If nothing in the list can meet a request, you may add an item with id "CUSTOM" and describe it in custom_name.
+Put one short line about your reasoning in note.

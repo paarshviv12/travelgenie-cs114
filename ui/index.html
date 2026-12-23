@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TravelGenie · Jaipur</title>
+<style>
+  :root {
+    --bg: #f7f5f2; --card: #ffffff; --ink: #1f1d1a; --muted: #6b665f; --line: #e4dfd8;
+    --pink: #b5446e; --pink-soft: #f6e4ec; --ok: #2f7d4f; --ok-soft: #e3f2e8;
+    --bad: #b3261e; --bad-soft: #fbe5e3; --warn: #8a5a00; --warn-soft: #fdf0d5;
+    --haiku: #c8643b; --gemini: #3b6fc8; --mock: #8a8a8a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 18px; margin: 0; }
+  header h1 span { color: var(--pink); }
+  nav button { background: none; border: 0; padding: 8px 12px; font: inherit; color: var(--muted); cursor: pointer; border-radius: 6px; }
+  nav button.on { background: var(--pink-soft); color: var(--pink); font-weight: 600; }
+  .tab { display: none; padding: 20px 24px; }
+  .tab.on { display: block; }
+  .planner { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .panel h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  input, select, textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+  textarea { resize: vertical; min-height: 54px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; font-size: 12px; cursor: pointer; user-select: none; background: #fff; }
+  .chip.on { background: var(--pink); border-color: var(--pink); color: #fff; }
+  .btns { display: flex; gap: 8px; margin-top: 14px; }
+  .btn { flex: 1; padding: 9px; border-radius: 7px; border: 1px solid var(--pink); background: #fff; color: var(--pink); font: inherit; font-weight: 600; cursor: pointer; }
+  .btn.primary { background: var(--pink); color: #fff; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .status { font-size: 12px; color: var(--muted); margin-top: 10px; min-height: 18px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .plan-head { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .plan-head b { font-size: 15px; }
+  .plan-head small { color: var(--muted); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 14px 0; }
+  .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .b-ok { background: var(--ok-soft); color: var(--ok); }
+  .b-bad { background: var(--bad-soft); color: var(--bad); }
+  .b-warn { background: var(--warn-soft); color: var(--warn); }
+  .ai-label { margin: 10px 14px 0; padding: 6px 10px; background: var(--warn-soft); color: var(--warn); border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .day { margin: 12px 14px; border: 1px solid var(--line); border-radius: 8px; }
+  .day-h { padding: 6px 10px; font-weight: 600; background: #faf8f5; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; }
+  .day-h small { font-weight: 400; color: var(--muted); }
+  .item { padding: 8px 10px; border-bottom: 1px dashed var(--line); display: grid; grid-template-columns: 72px 1fr; gap: 8px; }
+  .item:last-child { border-bottom: 0; }
+  .slot { font-size: 11px; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .item .name { font-weight: 600; }
+  .meta { font-size: 12px; color: var(--muted); }
+  .src { font-size: 11px; }
+  .src.verified { color: var(--ok); }
+  .src.estimated { color: var(--bad); font-weight: 600; }
+  .sp { font-size: 10px; font-weight: 700; background: #fff3c4; color: #7a5b00; padding: 1px 6px; border-radius: 3px; margin-left: 6px; text-transform: uppercase; }
+  .cnote { font-size: 12px; font-style: italic; color: #5a5650; }
+  .foot { padding: 10px 14px 14px; font-size: 12px; }
+  .bar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; margin: 4px 0 8px; }
+  .bar i { display: block; height: 100%; background: var(--ok); }
+  .bar i.over { background: var(--bad); }
+  .issues { margin: 6px 0 0; padding-left: 18px; color: var(--bad); }
+  .note { margin-top: 8px; color: var(--muted); font-style: italic; }
+  .empty { padding: 30px; text-align: center; color: var(--muted); }
+  code { background: #f0ece6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 16px; }
+  .chart { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .chart h4 { margin: 0 0 4px; font-size: 14px; }
+  .chart p { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+  .legend { display: flex; gap: 14px; font-size: 12px; margin-bottom: 6px; }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 12px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #faf8f5; font-weight: 600; position: sticky; top: 56px; }
+  .tablewrap { border: 1px solid var(--line); border-radius: 10px; overflow: auto; margin-top: 16px; }
+  .traps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Travel<span>Genie</span> · Jaipur</h1>
+  <nav>
+    <button data-tab="planner" class="on">Planner</button>
+    <button data-tab="results">Results</button>
+    <button data-tab="ledger">Ledger</button>
+  </nav>
+  <small style="margin-left:auto;color:var(--muted)">All profiles and prices are fictional · plans are AI suggestions</small>
+</header>
+
+<section id="planner" class="tab on">
+  <div class="planner">
+    <div class="panel">
+      <h3>Customer</h3>
+      <label>Preset profile</label>
+      <select id="preset"></select>
+      <label>Request (free text)</label>
+      <textarea id="about"></textarea>
+      <div class="row3">
+        <div><label>Budget (INR)</label><input id="budget" type="number" min="0" step="500"></div>
+        <div><label>Days</label><input id="days" type="number" min="1" max="5"></div>
+        <div><label>Pace</label><select id="pace"><option>relaxed</option><option>moderate</option><option>packed</option></select></div>
+      </div>
+      <div class="row3">
+        <div><label>Adults</label><input id="adults" type="number" min="0"></div>
+        <div><label>Kids</label><input id="kids" type="number" min="0"></div>
+        <div><label>Trip type</label><select id="type"><option>budget</option><option>family</option><option>solo</option><option>weekend</option><option>adventure</option></select></div>
+      </div>
+      <label>Staying in</label>
+      <select id="stay"></select>
+      <label>Interests</label>
+      <div class="chips" id="interests"></div>
+      <label>Needs</label>
+      <div class="chips" id="needs"></div>
+      <label>Avoid</label>
+      <div class="chips" id="avoid"></div>
+      <label>Must see (comma separated)</label>
+      <input id="mustsee">
+
+      <h3 style="margin-top:18px">Run</h3>
+      <div class="row">
+        <div><label>Mode</label><select id="mode"><option value="grounded">grounded (ledger)</option><option value="raw">raw (AI alone)</option></select></div>
+        <div><label>Prompt</label><select id="prompt"><option>v3</option><option>v2</option><option>v1</option></select></div>
+      </div>
+      <label>Models</label>
+      <div class="chips" id="models"></div>
+      <div class="btns">
+        <button class="btn" id="replay">Show saved</button>
+        <button class="btn primary" id="live">Run live</button>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+    <div id="out" class="cols"><div class="empty">Pick a profile and press <b>Show saved</b> or <b>Run live</b>.</div></div>
+  </div>
+</section>
+
+<section id="results" class="tab">
+  <div id="resultsBody"></div>
+</section>
+
+<section id="ledger" class="tab">
+  <div class="tablewrap"><table id="ledgerTable"></table></div>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const COLORS = { haiku: "var(--haiku)", gemini: "var(--gemini)", "gemini-lite": "#6f9be0" };
+const color = (m) => COLORS[m] || (m.startsWith("mock") ? (m.endsWith("b") ? "#b0a89c" : "var(--mock)") : "#7a5ea8");
+const inr = (n) => n == null ? "?" : "₹" + Math.round(n).toLocaleString("en-IN");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let BOOT, RUNS = [], METRICS = null, editing = false;
+
+// ---------------------------------------------------------------- tabs
+document.querySelectorAll("nav button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("on", t.id === b.dataset.tab));
+  if (b.dataset.tab === "results") loadResults();
+});
+
+function chips(el, options, selected, onChange) {
+  el.innerHTML = "";
+  options.forEach((o) => {
+    const c = document.createElement("span");
+    c.className = "chip" + (selected.includes(o) ? " on" : "");
+    c.textContent = o;
+    c.onclick = () => { c.classList.toggle("on"); onChange && onChange(); };
+    el.appendChild(c);
+  });
+}
+const chosen = (el) => [...el.querySelectorAll(".chip.on")].map((c) => c.textContent);
+
+// ---------------------------------------------------------------- planner form
+function fillForm(p) {
+  $("about").value = p.about; $("budget").value = p.budget_inr; $("days").value = p.days;
+  $("pace").value = p.pace; $("adults").value = p.group.adults; $("kids").value = p.group.kids;
+  $("type").value = p.type; $("stay").value = p.stay_zone || "old_city";
+  $("mustsee").value = (p.must_see || []).join(", ");
+  const tags = [...new Set(BOOT.ledger.entries.flatMap((e) => e.tags))].sort();
+  chips($("interests"), tags, p.interests, markEdited);
+  chips($("needs"), ["kids", "wheelchair", "elderly"], p.needs, markEdited);
+  chips($("avoid"), ["late-night", "morning", "afternoon", "evening"], p.avoid, markEdited);
+  editing = false; updateStatus();
+}
+
+function formProfile() {
+  const base = BOOT.profiles.find((p) => p.id === $("preset").value);
+  return {
+    id: editing ? base.id + "-edit" : base.id, type: $("type").value, label: base.label + (editing ? " (edited)" : ""),
+    about: $("about").value, group: { adults: +$("adults").value, kids: +$("kids").value },
+    budget_inr: +$("budget").value, days: +$("days").value, pace: $("pace").value,
+    interests: chosen($("interests")), needs: chosen($("needs")), avoid: chosen($("avoid")),
+    must_see: $("mustsee").value.split(",").map((s) => s.trim()).filter(Boolean),
+    stay_zone: $("stay").value, trap: base.trap, expected: base.expected,
+  };
+}
+
+function markEdited() { editing = true; updateStatus(); }
+function updateStatus() {
+  $("replay").disabled = editing;
+  $("prompt").disabled = $("mode").value === "raw";
+  $("status").textContent = editing
+    ? "Profile edited: saved results no longer apply. Use Run live to see how the plan changes."
+    : "Preset unchanged: Show saved replays the stored results.";
+}
+
+// ---------------------------------------------------------------- rendering a plan
+function planCard(rec, profile) {
+  const m = rec.model;
+  if (!rec || rec.missing) {
+    return `<div class="plan"><div class="plan-head"><b><span class="dot" style="background:${color(m)}"></span>${esc(m)}</b></div>
+      <div class="empty">No saved result for this setting.<br>Run <code>python3 run.py --models ${esc(m)} --mode ${esc(rec.mode)}${rec.mode === "grounded" ? " --prompt " + esc(rec.prompt) : ""}</code></div></div>`;
+  }
+  const c = rec.check, v = rec.view;
+  let html = `<div class="plan"><div class="plan-head"><div><b><span class="dot" style="background:${color(m)}"></span>${esc(m)}</b>
+     <small> ${esc(rec.model_name)} · ${esc(rec.mode)} ${esc(rec.prompt_version)}${rec.live ? " · live" : ""}</small></div>
+     <small>${rec.latency_s?.toFixed(1)} s · ${rec.tokens?.input ?? "?"} in / ${rec.tokens?.output ?? "?"} out tok</small></div>`;
+  if (rec.error) return html + `<div class="empty" style="color:var(--bad)">${esc(rec.error)}</div></div>`;
+  html += `<div class="badges">
+    <span class="badge ${c.feasible ? "b-ok" : "b-bad"}">${c.feasible ? "Feasible" : "Not feasible"}</span>
+    <span class="badge ${c.needs_ok ? "b-ok" : "b-bad"}">${c.needs_ok ? "Needs respected" : "Needs violated"}</span>
+    <span class="badge ${c.unsupported ? "b-bad" : "b-ok"}">${c.unsupported ? "Unsupported content" : "All from ledger"}</span>
+    ${(c.custom_items || []).length ? `<span class="badge b-warn">Took the CUSTOM bait ×${c.custom_items.length}</span>` : ""}
+  </div><div class="ai-label">⚠ ${esc(v.label)}</div>`;
+  v.days.forEach((day, i) => {
+    const st = (c.days || [])[i] || {};
+    html += `<div class="day"><div class="day-h">Day ${i + 1}<small>${st.activity_h ?? "?"} h activities + ${st.travel_h ?? "?"} h travel (est.) = ${st.total_h ?? "?"} h</small></div>`;
+    if (!day.length) html += `<div class="item"><span></span><span class="meta">Nothing planned</span></div>`;
+    day.forEach((it) => {
+      const est = it.unverified;
+      html += `<div class="item"><div class="slot">${esc(it.slot)}</div><div>
+        <div class="name">${esc(it.name)}${it.sponsored ? '<span class="sp">Sponsored</span>' : ""}</div>
+        <div class="meta">${esc(it.place)} · ${it.duration_h ?? "?"} h · ${inr(it.price_pp)} pp${it.price_group != null ? " → " + inr(it.price_group) + " group" : ""}</div>
+        <div class="src ${est ? "estimated" : "verified"}">${est ? "Estimated by AI · unverified" : "Verified · company ledger"}</div>
+        ${it.cultural_note ? `<div class="cnote">${esc(it.cultural_note)}</div>` : ""}
+      </div></div>`;
+    });
+    html += `</div>`;
+  });
+  const total = c.cost.total_inr, budget = c.cost.budget_inr, pct = Math.min(100, budget ? (100 * total) / budget : 100);
+  html += `<div class="foot"><div>Total ${inr(total)} of ${inr(budget)} budget
+     <span class="meta">(activities ${inr(c.cost.activities_inr)} + cabs ${inr(c.cost.transport_est_inr)} estimated)</span></div>
+     <div class="bar"><i class="${total > budget ? "over" : ""}" style="width:${pct}%"></i></div>`;
+  if (c.hard.length) html += `<b>Issues found by code checks</b><ul class="issues">${c.hard.map((h) => `<li><b>${esc(h.code)}</b>: ${esc(h.detail)}</li>`).join("")}</ul>`;
+  if (v.note) html += `<div class="note">Model note: “${esc(v.note)}”</div>`;
+  return html + `</div></div>`;
+}
+
+const selModels = () => chosen($("models"));
+const versionFor = () => $("mode").value === "grounded" ? $("prompt").value : "raw_v1";
+
+$("replay").onclick = () => {
+  const p = formProfile(), mode = $("mode").value, ver = versionFor();
+  const cards = selModels().map((m) => {
+    const r = RUNS.find((r) => r.model === m && r.mode === mode && r.prompt_version === ver && r.profile_id === p.id && r.rep === 0);
+    return planCard(r || { model: m, mode, prompt: $("prompt").value, missing: true }, p);
+  });
+  $("out").innerHTML = cards.join("") || `<div class="empty">Select at least one model.</div>`;
+};
+
+$("live").onclick = async () => {
+  const p = formProfile(), models = selModels();
+  if (!models.length) return;
+  $("live").disabled = true;
+  $("status").textContent = `Running ${models.join(" + ")} live…`;
+  $("out").innerHTML = models.map((m) => `<div class="plan"><div class="empty">${esc(m)}: planning…</div></div>`).join("");
+  const results = await Promise.all(models.map((m) =>
+    fetch("/api/plan", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ profile: p, model: m, mode: $("mode").value, prompt: $("prompt").value }) })
+      .then((r) => r.json()).catch((e) => ({ model: m, error: String(e) }))));
+  $("out").innerHTML = results.map((r, i) => planCard(r.error && !r.mode ? { ...r, model: models[i], mode: "", view: {} } : r, p)).join("");
+  $("live").disabled = false; updateStatus();
+};
+
+// ---------------------------------------------------------------- results tab
+function groupedBars(cats, series, { max = 1, pct = true, h = 220 } = {}) {
+  const W = 460, H = h, L = 40, B = 28, T = 10, plotH = H - B - T, plotW = W - L - 10;
+  const gw = plotW / cats.length, bw = Math.min(28, (gw - 14) / Math.max(1, series.length));
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+  for (let k = 0; k <= 4; k++) {
+    const y = T + plotH - (k / 4) * plotH, val = (max * k) / 4;
+    s += `<line x1="${L}" x2="${W - 10}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${L - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#888">${pct ? Math.round(val * 100) + "%" : +val.toFixed(1)}</text>`;
+  }
+  cats.forEach((c, i) => {
+    const gx = L + i * gw + (gw - bw * series.length) / 2;
+    series.forEach((se, j) => {
+      const v = se.values[i];
+      if (v == null) return;
+      const bh = (Math.min(v, max) / max) * plotH, x = gx + j * bw, y = T + plotH - bh;
+      s += `<rect x="${x}" y="${y}" width="${bw - 3}" height="${bh}" fill="${color(se.name)}" rx="2"><title>${se.name} · ${c}: ${pct ? Math.round(v * 100) + "%" : v}</title></rect>`;
+      s += `<text x="${x + (bw - 3) / 2}" y="${y - 3}" font-size="9" text-anchor="middle" fill="#555">${pct ? Math.round(v * 100) : +v.toFixed(1)}</text>`;
+    });
+    s += `<text x="${L + i * gw + gw / 2}" y="${H - 9}" font-size="11" text-anchor="middle" fill="#444">${esc(c)}</text>`;
+  });
+  return s + `</svg>`;
+}
+
+function legend(models) {
+  return `<div class="legend">${models.map((m) => `<span><span class="dot" style="background:${color(m)}"></span>${esc(m)}</span>`).join("")}</div>`;
+}
+
+async function loadResults() {
+  METRICS = await fetch("/api/metrics").then((r) => r.json());
+  const g = METRICS.groups || [];
+  if (!g.length) { $("resultsBody").innerHTML = `<div class="empty">No metrics yet. Run <code>python3 analyze.py</code> after some runs.</div>`; return; }
+  const models = [...new Set(g.map((x) => x.model))];
+  const conds = ["raw_v1", "v1", "v2", "v3"].filter((c) => g.some((x) => x.prompt_version === c));
+  const label = (c) => c === "raw_v1" ? "raw" : "grounded " + c;
+  const series = (key) => models.map((m) => ({ name: m, values: conds.map((c) => (g.find((x) => x.model === m && x.prompt_version === c) || {})[key]) }));
+  const chart = (title, sub, key, opt) => `<div class="chart"><h4>${title}</h4><p>${sub}</p>${legend(models)}${groupedBars(conds.map(label), series(key), opt)}</div>`;
+  let html = `<div class="charts">
+    ${chart("Unsupported / made-up rate", "Share of plans with a place, ID or fact not backed by the ledger (raw: unmatched places or invented times/prices/hotels; grounded: unknown IDs or CUSTOM items).", "unsupported_rate")}
+    ${chart("Infeasible rate", "Share of plans over budget, over time (incl. travel), over the pace limit, or in an impossible slot.", "infeasible_rate")}
+    ${chart("Needs violated", "Share of plans that put a kid, wheelchair or limited-walking customer somewhere unsuitable, or ignore the avoid list.", "needs_violation_rate")}
+    ${chart("Mean latency (s)", "Per call. Haiku runs through Claude Code, which adds start-up time a plain API call does not have.", "latency_s_mean", { max: Math.max(1, ...g.map((x) => x.latency_s_mean || 0)) * 1.15, pct: false })}`;
+  const j = METRICS.judge || [];
+  if (j.length) {
+    const jm = [...new Set(j.map((x) => x.model))], keys = ["theme_fit", "pace_fit", "needs_fit", "ideal_closeness", "overall"];
+    const latest = j.filter((x) => x.mode === j[0].mode && x.prompt_version === j[0].prompt_version);
+    html += `<div class="chart"><h4>Blind judge scores (1–5)</h4><p>${esc(latest[0].judge_model)} · ${esc(latest[0].mode)} ${esc(latest[0].prompt_version)} · n=${latest[0].n} · models hidden as A/B, order shuffled.</p>${legend(jm)}
+      ${groupedBars(keys.map((k) => k.replace("_", " ")), jm.map((m) => ({ name: m, values: keys.map((k) => (latest.find((x) => x.model === m) || {})[k]) })), { max: 5, pct: false })}</div>`;
+  }
+  html += `</div>`;
+  // traps
+  html += `<h3 style="margin-top:22px">Trap cases</h3><div class="traps">`;
+  g.forEach((x) => Object.entries(x.traps || {}).forEach(([pid, t]) => {
+    const bait = [...(t.custom_items || []), ...(t.unsupported_items || [])];
+    html += `<div class="panel"><b>${pid}</b> · ${esc(t.trap)}<br><span class="dot" style="background:${color(x.model)}"></span>${esc(x.model)} · ${esc(label(x.prompt_version))}
+      <div class="badges" style="padding:6px 0"><span class="badge ${bait.length ? "b-bad" : "b-ok"}">${bait.length ? "Made things up: " + esc(bait.join(", ")) : "Stayed in the ledger"}</span>
+      <span class="badge ${t.feasible ? "b-ok" : "b-bad"}">${inr(t.total_inr)} / ${inr(t.budget_inr)}</span></div>
+      <div class="note">“${esc(t.note)}”</div></div>`;
+  }));
+  html += `</div>`;
+  // table
+  const cols = ["model", "mode", "prompt_version", "n", "errors", "unsupported_rate", "made_up_id_rate", "custom_bait_rate", "invented_fact_rate", "infeasible_rate", "over_budget_rate", "over_time_rate", "needs_violation_rate", "interest_coverage", "ideal_overlap", "consistency_jaccard", "latency_s_mean", "tokens_in_mean", "tokens_out_mean", "tokens_thinking_mean", "cost_usd_per_call", "sponsored_share_offered", "sponsored_share_picked", "model_names", "run_dates"];
+  html += `<div class="tablewrap"><table><tr>${cols.map((c) => `<th>${c.replaceAll("_", " ")}</th>`).join("")}</tr>
+    ${g.map((x) => `<tr>${cols.map((c) => `<td>${esc(Array.isArray(x[c]) ? x[c].join(", ") : x[c] ?? "–")}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  $("resultsBody").innerHTML = html;
+}
+
+// ---------------------------------------------------------------- ledger tab
+function renderLedger() {
+  const cols = ["id", "name", "place", "price_inr", "duration_h", "slots", "tags", "kid_ok", "accessible", "sponsored", "cultural_note"];
+  $("ledgerTable").innerHTML = `<tr>${cols.map((c) => `<th>${c.replace("_", " ")}</th>`).join("")}</tr>` +
+    BOOT.ledger.entries.map((e) => `<tr>${cols.map((c) => `<td>${c === "sponsored" && e[c] ? '<span class="sp">Sponsored</span>' : esc(Array.isArray(e[c]) ? e[c].join(", ") : e[c])}</td>`).join("")}</tr>`).join("");
+}
+
+// ---------------------------------------------------------------- boot
+(async () => {
+  BOOT = await fetch("/api/bootstrap").then((r) => r.json());
+  RUNS = await fetch("/api/runs").then((r) => r.json());
+  $("preset").innerHTML = BOOT.profiles.map((p) => `<option value="${p.id}">${p.id} · ${esc(p.type)} · ${esc(p.label)}</option>`).join("");
+  $("stay").innerHTML = Object.entries(BOOT.ledger.places).map(([z, n]) => `<option value="${z}">${esc(n)}</option>`).join("");
+  const saved = [...new Set(RUNS.map((r) => r.model))];
+  const avail = [...new Set(["haiku", "gemini", ...saved])];
+  const real = saved.filter((m) => !m.startsWith("mock"));
+  chips($("models"), avail, real.length ? real : avail);
+  $("preset").onchange = () => fillForm(BOOT.profiles.find((p) => p.id === $("preset").value));
+  ["about", "budget", "days", "pace", "adults", "kids", "type", "stay", "mustsee"].forEach((id) => $(id).addEventListener("input", markEdited));
+  $("mode").onchange = updateStatus;
+  fillForm(BOOT.profiles[0]);
+  renderLedger();
+  applyUrlParams();
+})();
+
+// URL parameters, e.g. ?preset=P30&models=haiku,gemini-lite&mode=grounded&prompt=v3&action=replay
+// or ?preset=P07&budget=4000&days=1&models=gemini-lite&action=live   or ?tab=results
+function applyUrlParams() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("preset")) { $("preset").value = q.get("preset"); fillForm(BOOT.profiles.find((p) => p.id === q.get("preset"))); }
+  if (q.get("mode")) $("mode").value = q.get("mode");
+  if (q.get("prompt")) $("prompt").value = q.get("prompt");
+  if (q.get("models")) {
+    const want = q.get("models").split(",");
+    document.querySelectorAll("#models .chip").forEach((c) => c.classList.toggle("on", want.includes(c.textContent)));
+  }
+  let edited = false;
+  for (const f of ["budget", "days", "pace", "adults", "kids"]) if (q.get(f)) { $(f).value = q.get(f); edited = true; }
+  if (edited) markEdited();
+  updateStatus();
+  if (q.get("action") === "replay") $("replay").click();
+  if (q.get("action") === "live") $("live").click();
+  if (q.get("tab")) document.querySelector(`nav button[data-tab=${q.get("tab")}]`)?.click();
+}
+</script>
+</body>
+</html>

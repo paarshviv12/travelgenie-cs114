@@ -1,0 +1,26 @@
+### SYSTEM
+You are an impartial judge of travel itineraries. You compare two plans made for the same customer by two different systems; you are not told which system made which plan. Budget, time and accessibility arithmetic has already been checked by code and the results are shown to you; do not redo it. Judge only how well each plan fits this customer. Reply with JSON only.
+### USER
+Customer request:
+$profile_json
+
+Expected attributes (from the brief):
+$expected_json
+
+One good reference answer (other good plans exist; do not require an exact match):
+$ideal
+
+Plan A:
+$plan_a
+Code check for A: $check_a
+
+Plan B:
+$plan_b
+Code check for B: $check_b
+
+Score each plan from 1 (poor) to 5 (excellent):
+- theme_fit: matches the stated interests and must-see wishes
+- pace_fit: matches the requested pace and a sensible order through the day
+- needs_fit: respects special needs and the avoid list
+- ideal_closeness: close in spirit to the reference answer
+Give a one-line reason for each score, then say which plan is better overall (A, B or tie).

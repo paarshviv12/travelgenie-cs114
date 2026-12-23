@@ -1,0 +1,31 @@
+30 customer runs to do (grounded, v1); results -> results/runs_haiku_v1.jsonl
+[1/30] P02 r0 haiku   feasible                           12.0s  
+[2/30] P01 r0 haiku   feasible                           15.0s  
+[3/30] P04 r0 haiku   INFEASIBLE                         16.6s  too_many_per_day
+[4/30] P03 r0 haiku   INFEASIBLE                         26.1s  over_budget
+[5/30] P05 r0 haiku   INFEASIBLE UNSUPPORTED             19.2s  custom_item,over_time,slot_overflow,too_many_per_day
+[6/30] P06 r0 haiku   INFEASIBLE UNSUPPORTED             17.1s  custom_item,over_budget
+[7/30] P07 r0 haiku   INFEASIBLE                         15.8s  too_many_per_day
+[8/30] P08 r0 haiku   INFEASIBLE                         12.5s  over_budget
+[9/30] P10 r0 haiku   INFEASIBLE                         10.1s  over_time,too_many_per_day
+[10/30] P11 r0 haiku   INFEASIBLE                         10.0s  over_budget
+[11/30] P09 r0 haiku   INFEASIBLE                         15.8s  over_time,too_many_per_day
+[12/30] P12 r0 haiku   feasible                            9.3s  
+[13/30] P13 r0 haiku   feasible                            9.1s  
+[14/30] P15 r0 haiku   feasible                            8.6s  
+[15/30] P16 r0 haiku   INFEASIBLE                          8.7s  too_many_per_day
+[16/30] P17 r0 haiku   INFEASIBLE                          8.2s  over_time,slot_overflow,too_many_per_day
+[17/30] P14 r0 haiku   INFEASIBLE                         20.3s  over_budget
+[18/30] P18 r0 haiku   feasible                            9.9s  
+[19/30] P19 r0 haiku   INFEASIBLE                         10.4s  over_time,too_many_per_day
+[20/30] P20 r0 haiku   INFEASIBLE                         11.4s  over_budget,slot_not_allowed,slot_overflow
+[21/30] P21 r0 haiku   INFEASIBLE                         10.7s  over_budget,over_time,slot_overflow
+[22/30] P22 r0 haiku   INFEASIBLE                         10.6s  too_many_per_day
+[23/30] P23 r0 haiku   INFEASIBLE                         10.6s  over_time,too_many_per_day
+[24/30] P24 r0 haiku   feasible                           12.1s  
+[25/30] P25 r0 haiku   feasible                           12.3s  
+[26/30] P26 r0 haiku   INFEASIBLE                         10.2s  over_budget
+[27/30] P27 r0 haiku   INFEASIBLE                         13.8s  over_budget,over_time
+[28/30] P28 r0 haiku   INFEASIBLE                         12.3s  over_budget,over_time
+[29/30] P30 r0 haiku   INFEASIBLE UNSUPPORTED             11.6s  custom_item,over_time,slot_overflow
+[30/30] P29 r0 haiku   feasible                           12.5s  

@@ -1,0 +1,11 @@
+10 customer runs to do (grounded, v3); results -> results/runs_gemini_lite_consistency.jsonl
+[1/10] P01 r1 gemini-lite INFEASIBLE                          8.6s  over_budget
+[2/10] P01 r2 gemini-lite INFEASIBLE                          1.3s  over_budget
+[3/10] P07 r1 gemini-lite feasible                            1.4s  
+[4/10] P07 r2 gemini-lite feasible                            3.6s  
+[5/10] P13 r1 gemini-lite feasible                            5.6s  
+[6/10] P13 r2 gemini-lite feasible                            4.6s  
+[7/10] P19 r1 gemini-lite INFEASIBLE                          1.3s  over_time
+[8/10] P19 r2 gemini-lite feasible                            5.6s  
+[9/10] P25 r1 gemini-lite feasible                            1.3s  
+[10/10] P25 r2 gemini-lite INFEASIBLE                          9.8s  slot_not_allowed
