@@ -5,6 +5,20 @@ AI Tools and Prompt Engineering · Semester III · Sprint 2
 
 **Report:** [docs/report/TravelGenie_Case_Study_114_Report.pdf](docs/report/TravelGenie_Case_Study_114_Report.pdf)
 
+## See it in action
+
+![A quick tour of the TravelGenie website: home, workflow, planner, experiment, validation, findings and responsible AI](docs/media/demo.gif)
+
+| Home | Planner: a checked plan for a family of four |
+|---|---|
+| ![Home page](docs/media/home.png) | ![Planner showing a two-day Jaipur plan that passes all 7 checks](docs/media/planner.png) |
+| **Experiment: Claude Haiku vs Gemini** | **Findings: AI alone vs TravelGenie** |
+| ![Experiment cards for the fictional travellers](docs/media/experiment.png) | ![Findings page with the headline results](docs/media/findings.png) |
+
+To open it yourself: `python3 server.py`, then go to http://localhost:8765
+
+## About
+
 Turns a customer's preferences (JSON) into a Jaipur itinerary (JSON). The model may only pick from a
 hand-made **ledger** of 40 experiences across 8 places, and code checks every plan.
 
